@@ -1,0 +1,167 @@
+{
+  "project": {
+    "name": "Lia BTS Translation Project",
+    "version": "1.0.0",
+    "author": "BTS Fan Community",
+    "description": "Sincronized video translation tool for BTS content"
+  },
+  "tts_engines": {
+    "default": "gptsovits",
+    "available": ["gptsovits", "openvoice", "rvc", "fish_speech", "xtts"],
+    "gptsovits": {
+      "enabled": true,
+      "quality": 5,
+      "speed": 3,
+      "emotional_preservation": 5,
+      "repository": "https://github.com/RVC-Boss/GPT-SoVITS"
+    },
+    "openvoice": {
+      "enabled": true,
+      "quality": 4,
+      "speed": 5,
+      "emotional_preservation": 3,
+      "repository": "https://github.com/myshell-ai/OpenVoice"
+    },
+    "rvc": {
+      "enabled": true,
+      "quality": 4,
+      "speed": 4,
+      "emotional_preservation": 4,
+      "repository": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion"
+    },
+    "fish_speech": {
+      "enabled": true,
+      "quality": 5,
+      "speed": 3,
+      "emotional_preservation": 5,
+      "repository": "https://github.com/fishaudio/fish-speech"
+    }
+  },
+  "content_types": {
+    "ballads": {
+      "tts_engine": "gptsovits",
+      "prompt_template": "emotional_songs",
+      "quality_priority": "emotion",
+      "sync_important": false
+    },
+    "performances": {
+      "tts_engine": "openvoice",
+      "prompt_template": "dance_tracks",
+      "quality_priority": "speed",
+      "sync_important": true
+    },
+    "interviews": {
+      "tts_engine": "gptsovits",
+      "prompt_template": "conversational",
+      "quality_priority": "emotion",
+      "sync_important": false
+    },
+    "making_of": {
+      "tts_engine": "openvoice",
+      "prompt_template": "raw_authentic",
+      "quality_priority": "authenticity",
+      "sync_important": false
+    }
+  },
+  "members": {
+    "jungkook": {
+      "vocal_style": "warm_intimate",
+      "emotion_depth": "vulnerable",
+      "voice_characteristics": "breathy_warm_tone"
+    },
+    "taehyung": {
+      "vocal_style": "deep_emotional",
+      "emotion_depth": "poetic",
+      "voice_characteristics": "rich_resonant"
+    },
+    "suga": {
+      "vocal_style": "smooth_sophisticated",
+      "emotion_depth": "subtle",
+      "voice_characteristics": "cool_confidence"
+    },
+    "rm": {
+      "vocal_style": "thoughtful_deep",
+      "emotion_depth": "intellectual",
+      "voice_characteristics": "contemplative"
+    },
+    "jhope": {
+      "vocal_style": "energetic_warm",
+      "emotion_depth": "positive",
+      "voice_characteristics": "bright_engaging"
+    },
+    "jimin": {
+      "vocal_style": "smooth_tender",
+      "emotion_depth": "vulnerable",
+      "voice_characteristics": "silky_delicate"
+    },
+    "jin": {
+      "vocal_style": "rich_warm",
+      "emotion_depth": "genuine",
+      "voice_characteristics": "stable_comforting"
+    }
+  },
+  "processing": {
+    "voice_isolation": {
+      "enabled": true,
+      "reduction_db": 20,
+      "algorithm": "librosa_separation"
+    },
+    "audio_processing": {
+      "normalize": true,
+      "target_loudness": -14,
+      "remove_silence": true,
+      "silence_threshold": 0.02
+    },
+    "video_sync": {
+      "method": "wav2lip",
+      "fps": 25,
+      "quality": "high"
+    },
+    "output": {
+      "format": "mp4",
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "bitrate_video": "2500k",
+      "bitrate_audio": "192k"
+    }
+  },
+  "quality_settings": {
+    "emotional_preservation": {
+      "priority": "high",
+      "description": "Preserve emotional nuances of original voice"
+    },
+    "vocal_identity": {
+      "priority": "high",
+      "description": "Keep distinctive vocal characteristics"
+    },
+    "natural_delivery": {
+      "priority": "high",
+      "description": "Avoid robotic or artificial sound"
+    },
+    "lip_sync_accuracy": {
+      "priority": "medium",
+      "description": "Synchronize audio with mouth movements"
+    }
+  },
+  "language": {
+    "source": "ko",
+    "target": "pt-BR",
+    "source_language": "Korean",
+    "target_language": "Brazilian Portuguese"
+  },
+  "paths": {
+    "projects_root": "./projects/",
+    "models_path": "./models/",
+    "scripts_path": "./scripts/",
+    "prompts_path": "./prompts/",
+    "output_path": "./output/"
+  },
+  "system": {
+    "device": "cuda",
+    "device_options": ["cuda", "cpu"],
+    "batch_size": 1,
+    "max_workers": 4,
+    "gpu_memory_fraction": 0.8,
+    "float_precision": "float16"
+  }
+}
